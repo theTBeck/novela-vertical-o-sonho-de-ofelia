@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="dmc-versao" content="1.1 · 2026-12-21">
+<meta name="dmc-versao" content="1.2 · 2026-12-21">
 <meta name="robots" content="noindex">
 <title>Documento mestre — O Sonho de Ofélia · STUDIO PHOTON</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
@@ -98,15 +98,29 @@ fieldset label{display:flex;align-items:center;gap:.5rem;min-height:40px}legend{
 #nota{width:100%;border:1px solid var(--line);padding:.5rem;margin:.3rem 0 .8rem}
 @media(max-width:760px){#visor[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 50dvh minmax(0,1fr)}dl{grid-template-columns:1fr}dd{margin-bottom:.5rem}}
 @media(prefers-reduced-motion:reduce){.abrir img{transition:none}}
+.doca{justify-content:flex-start;flex-wrap:wrap;gap:.3rem 1rem;min-height:44px}.doca a{color:var(--paper);margin-left:auto;padding:.6rem 0}
+#ao-vivo.on{color:#8fd19e}
+.linha-rev{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.6rem 0;font:.85rem/1.4 system-ui,sans-serif}
+.comentar{min-height:36px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:.25rem .8rem;font:.85rem system-ui,sans-serif}
+.comentar:hover{border-color:var(--ink)}.linha-rev .marca:not(:empty){margin:0}
+.ir{border:0;background:none;padding:0;text-align:left;font:inherit;font-weight:600;color:var(--accent);text-decoration:underline}#quadro p{margin:0 0 .3rem}
+#visor.texto[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+#visor.texto .visor-img,#visor.texto #visor-n,#visor.texto .visor-bt,#visor.texto #orig{display:none}
+#visor.texto .visor-lado>*{max-width:640px;margin-inline:auto}#visor.texto #publicar{display:block}
+.visor-lado>label{display:block;font-weight:600;margin-top:1rem}#pessoa{width:100%;min-height:44px;border:1px solid var(--line);padding:.4rem .5rem;margin-top:.3rem}
+.visor-lado fieldset{margin-top:1rem}#visor #publicar{background:var(--ink);color:var(--paper)}
+#quem,#falas{list-style:none;margin:.6rem 0;padding:0}#quem li{font-weight:600}#quem .sim{color:#1f6b3a}#quem .nao{color:var(--accent)}
+#falas li{border-top:1px solid var(--line);padding:.6rem 0}#falas small{color:var(--muted);margin-left:.5rem}#falas p{margin:.2rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#visor .apagar{min-height:32px;padding:.1rem .6rem;font-size:.82rem}#aviso{min-height:1.5em;margin:.5rem 0 0;font-weight:600}
 </style>
 </head>
 <body>
 <a class="visually-hidden-focusable btn btn-sm btn-dark m-2" href="#conteudo">Ir ao conteúdo</a>
 <header class="site-top"><div class="container-xl py-2">
-<p class="brand-kicker">Novela vertical · STUDIO PHOTON · Versão 1.1 · 21 dez 2026</p>
+<p class="brand-kicker">Novela vertical · STUDIO PHOTON · Versão 1.2 · 21 dez 2026</p>
 <nav class="navbar navbar-expand-lg px-0 py-1" aria-label="Principal"><a class="navbar-brand" href="#canone">O Sonho de Ofélia</a>
 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPrincipal" aria-controls="navPrincipal" aria-expanded="false" aria-label="Abrir menu"><span class="navbar-toggler-icon"></span></button>
-<div class="collapse navbar-collapse" id="navPrincipal"><ul class="navbar-nav ms-lg-auto"><li class="nav-item dropdown position-static"><button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Episódios</button><div class="dropdown-menu mega"><div class="mega-cols"><div><a class="mega-t" href="#ep01">Ep. 01 · A chave do futuro</a><ul><li><a href="#cena-1-1">1.1 · Sala do conselho</a></li></ul></div><div><a class="mega-t" href="#ep02">Ep. 02 · A queda</a><ul><li><a href="#cena-2-1">2.1 · Capela</a></li><li><a href="#cena-2-2">2.2 · Galeria da capela</a></li></ul></div><div><a class="mega-t" href="#ep03">Ep. 03 · Em mim, você sabe</a><ul><li><a href="#cena-3-1">3.1 · Sala do conselho</a></li></ul></div><div><a class="mega-t" href="#ep04">Ep. 04 · O que a imagem prova</a><ul><li><a href="#cena-4-1">4.1 · Sala do conselho</a></li><li><a href="#cena-4-2">4.2 · Corredor e elevadores</a></li></ul></div><div><a class="mega-t" href="#ep05">Ep. 05 · A mensagem do morto</a><ul><li><a href="#cena-5-1">5.1 · Sala de Henrique Pai</a></li><li><a href="#cena-5-2">5.2 · Sala de Gertrudes</a></li><li><a href="#cena-5-3">5.3 · Sala de Henrique Pai</a></li></ul></div></div></div></li><li class="nav-item dropdown position-static"><button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Personagens</button><div class="dropdown-menu mega"><div class="mega-cols"><div><a class="mega-t" href="#pessoas">Família Azevedo</a><ul><li><a href="#per-003">Henrique Pai</a></li><li><a href="#per-004">Gertrudes</a></li><li><a href="#per-002">Henrique Filho</a></li><li><a href="#per-005">Cláudio</a></li><li><a href="#per-007">Marie Rose</a></li></ul></div><div><a class="mega-t" href="#pessoas">Ofélia e o pai</a><ul><li><a href="#per-001">Ofélia</a></li><li><a href="#per-006">Apolônio</a></li></ul></div><div><a class="mega-t" href="#objetos">Objetos</a><ul><li><a href="#objetos">Marca e abotoaduras</a></li></ul></div></div></div></li><li class="nav-item dropdown position-static"><button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Locações</button><div class="dropdown-menu mega"><div class="mega-cols"><div><a class="mega-t" href="#lugares">Grupo Azevedo</a><ul><li><a href="#loc-001">Sala do conselho</a></li><li><a href="#loc-005">Sede do Grupo Azevedo</a></li><li><a href="#loc-006">Corredor e elevadores</a></li><li><a href="#loc-007">Sala de Henrique Pai</a></li><li><a href="#loc-010">Sala de reunião menor</a></li></ul></div><div><a class="mega-t" href="#lugares">Funeral</a><ul><li><a href="#loc-002">Capela</a></li><li><a href="#loc-003">Galeria da capela</a></li><li><a href="#loc-004">Cemitério do Morumbi</a></li></ul></div><div><a class="mega-t" href="#lugares">Casa de Gertrudes</a><ul><li><a href="#loc-008">Casa de Gertrudes</a></li><li><a href="#loc-009">Sala de Gertrudes</a></li></ul></div></div></div></li><li class="nav-item dropdown position-static"><button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Geração</button><div class="dropdown-menu mega"><div class="mega-cols"><div><a class="mega-t" href="#geracao">Antes de gerar</a><ul><li><a href="#decisoes">Decisões</a></li><li><a href="#bases">Bases que faltam</a></li></ul></div><div><a class="mega-t" href="#arquivos">Documento</a><ul><li><a href="#arquivos">Arquivos</a></li><li><a href="#gate">Gate</a></li></ul></div></div></div></li></ul></div></nav>
+<div class="collapse navbar-collapse" id="navPrincipal"><ul class="navbar-nav ms-lg-auto"><li class="nav-item dropdown position-static"><button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Episódios</button><div class="dropdown-menu mega"><div class="mega-cols"><div><a class="mega-t" href="#ep01">Ep. 01 · A chave do futuro</a><ul><li><a href="#cena-1-1">1.1 · Sala do conselho</a></li></ul></div><div><a class="mega-t" href="#ep02">Ep. 02 · A queda</a><ul><li><a href="#cena-2-1">2.1 · Capela</a></li><li><a href="#cena-2-2">2.2 · Galeria da capela</a></li></ul></div><div><a class="mega-t" href="#ep03">Ep. 03 · Em mim, você sabe</a><ul><li><a href="#cena-3-1">3.1 · Sala do conselho</a></li></ul></div><div><a class="mega-t" href="#ep04">Ep. 04 · O que a imagem prova</a><ul><li><a href="#cena-4-1">4.1 · Sala do conselho</a></li><li><a href="#cena-4-2">4.2 · Corredor e elevadores</a></li></ul></div><div><a class="mega-t" href="#ep05">Ep. 05 · A mensagem do morto</a><ul><li><a href="#cena-5-1">5.1 · Sala de Henrique Pai</a></li><li><a href="#cena-5-2">5.2 · Sala de Gertrudes</a></li><li><a href="#cena-5-3">5.3 · Sala de Henrique Pai</a></li></ul></div></div></div></li><li class="nav-item dropdown position-static"><button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Personagens</button><div class="dropdown-menu mega"><div class="mega-cols"><div><a class="mega-t" href="#pessoas">Família Azevedo</a><ul><li><a href="#per-003">Henrique Pai</a></li><li><a href="#per-004">Gertrudes</a></li><li><a href="#per-002">Henrique Filho</a></li><li><a href="#per-005">Cláudio</a></li><li><a href="#per-007">Marie Rose</a></li></ul></div><div><a class="mega-t" href="#pessoas">Ofélia e o pai</a><ul><li><a href="#per-001">Ofélia</a></li><li><a href="#per-006">Apolônio</a></li></ul></div><div><a class="mega-t" href="#objetos">Objetos</a><ul><li><a href="#objetos">Marca e abotoaduras</a></li></ul></div></div></div></li><li class="nav-item dropdown position-static"><button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Locações</button><div class="dropdown-menu mega"><div class="mega-cols"><div><a class="mega-t" href="#lugares">Grupo Azevedo</a><ul><li><a href="#loc-001">Sala do conselho</a></li><li><a href="#loc-005">Sede do Grupo Azevedo</a></li><li><a href="#loc-006">Corredor e elevadores</a></li><li><a href="#loc-007">Sala de Henrique Pai</a></li><li><a href="#loc-010">Sala de reunião menor</a></li></ul></div><div><a class="mega-t" href="#lugares">Funeral</a><ul><li><a href="#loc-002">Capela</a></li><li><a href="#loc-003">Galeria da capela</a></li><li><a href="#loc-004">Cemitério do Morumbi</a></li></ul></div><div><a class="mega-t" href="#lugares">Casa de Gertrudes</a><ul><li><a href="#loc-008">Casa de Gertrudes</a></li><li><a href="#loc-009">Sala de Gertrudes</a></li></ul></div></div></div></li><li class="nav-item dropdown position-static"><button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Geração</button><div class="dropdown-menu mega"><div class="mega-cols"><div><a class="mega-t" href="#geracao">Antes de gerar</a><ul><li><a href="#decisoes">Decisões</a></li><li><a href="#bases">Bases que faltam</a></li></ul></div><div><a class="mega-t" href="#arquivos">Documento</a><ul><li><a href="#arquivos">Arquivos</a></li><li><a href="#revisao">Revisão da equipe</a></li><li><a href="#gate">Gate</a></li></ul></div></div></div></li></ul></div></nav>
 </div></header>
 <main id="conteudo">
 <section id="canone" class="hero"><div>
@@ -123,122 +137,13 @@ fieldset label{display:flex;align-items:center;gap:.5rem;min-height:40px}legend{
 <section id="geracao"><h2>Geração de imagem</h2><p>69 planos a gerar, 13 pontos para decidir e 11 bases que ainda não existem. Tudo está também na <a href="decisoes-e-fila-de-geracao.xlsx">planilha de decisões e fila de geração</a>.</p>
 <h3 id="decisoes">Decisões</h3><div class="rolo-x" tabindex="0"><table class="tab"><thead><tr><th scope="col">Ponto</th><th scope="col">O que o material mostra</th><th scope="col">Recomendação</th></tr></thead><tbody><tr><th scope="row">1. Blusa da Ofélia na cena 1.1<span class=trava>trava a geração</span></th><td>Bordô na ficha, no 1.1.01 e no close em 4K. Creme nos quadros 1.1.14, 1.1.20 e 1.1.21 e no retrato “Rosto no conselho”. O cabelo também muda.</td><td>Manter a bordô e refazer os três quadros e o retrato.</td></tr><tr><th scope="row">2. Abotoadura do presidente<span class=trava>trava a geração</span></th><td>O roteiro pede “faixa larga de ouro”. A referência traz monograma e aro de ouro. Em 1.1.11, 1.1.12 e 1.1.15 ela aparece lisa, sem monograma.</td><td>Seguir o roteiro: o guia manda consultar o roteiro na divergência, e a faixa larga se lê melhor no celular. Refazer a referência, os quadros e o beiral.</td></tr><tr><th scope="row">3. Abotoadura dos outros executivos<span class=trava>trava a geração</span></th><td>O roteiro diz “toda vermelha”. A referência traz monograma e aro de prata.</td><td>Decidir junto com a do presidente: a pista só funciona se as duas forem fáceis de distinguir.</td></tr><tr><th scope="row">4. Joias da Gertrudes na cena 1.1</th><td>A ficha e o 1.1.06 têm broche retangular, relógio retangular e anel verde. Em 1.1.08 e 1.1.10, broche oval, relógio redondo e alianças.</td><td>Seguir a ficha e refazer 1.1.08 e 1.1.10.</td></tr><tr><th scope="row">5. Hora no laptop</th><td>A tela marca 14:27 em 1.1.01 e 1.1.08, mas a luz aprovada da cena é das 9h. A tela também mostra ícones de marca real.</td><td>Trocar para um horário da manhã e usar uma interface neutra.</td></tr><tr><th scope="row">6. Onde acontece a cena 5.2<span class=trava>trava a geração</span></th><td>É no “mesmo tempo” da 5.1, na empresa. Na 4.2, Rose leva as sapatilhas ao prédio porque Gertrudes está lá. A LOC-009 é a sala da casa.</td><td>Confirmar com o roteirista. Se for na empresa, falta uma locação nova.</td></tr><tr><th scope="row">7. Cobertura do prédio<span class=trava>trava a geração</span></th><td>O vídeo de segurança (3.1) mostra a porta de acesso. Não há referência da porta nem do terraço, só o beiral visto de cima.</td><td>Criar a locação da cobertura: porta, terraço e parapeito.</td></tr><tr><th scope="row">8. Primeira fila da capela<span class=trava>trava a geração</span></th><td>O roteiro põe Henrique na primeira fila. As quatro vistas só mostram bancos encostados na parede.</td><td>Gerar uma variante da LOC-002 com as fileiras de assentos.</td></tr><tr><th scope="row">9. Luto de Henrique Filho e de Ofélia<span class=trava>trava a geração</span></th><td>Henrique Filho não tem ficha de luto. A de Ofélia é ilustração, assim como a de Gertrudes com véu.</td><td>Gerar as fichas fotográficas antes da cena 2.1.</td></tr><tr><th scope="row">10. Figurino do dia seguinte ao enterro<span class=trava>trava a geração</span></th><td>Os episódios 3, 4 e 5 se passam depois do enterro. Não há look definido para Ofélia, Henrique Filho e Gertrudes.</td><td>Definir um look por personagem para os três episódios.</td></tr><tr><th scope="row">11. Formato das locações</th><td>As vistas de locação são horizontais (16:9). O storyboard é vertical (9:16).</td><td>Gerar os planos direto em 9:16, usando as vistas como referência de espaço.</td></tr><tr><th scope="row">12. Decupagem dos episódios 4 e 5</th><td>A decupagem recebida vai até o episódio 3.</td><td>Validar os planos propostos neste documento ou pedir a decupagem à OTZI STUDIOS.</td></tr><tr><th scope="row">13. Locações sem cena</th><td>LOC-004, LOC-005, LOC-008 e LOC-010 não são citadas nos episódios 1 a 5.</td><td>Usar como planos de passagem ou guardar para os próximos episódios.</td></tr></tbody></table></div>
 <h3 id="bases">Bases que faltam</h3><div class="rolo-x" tabindex="0"><table class="tab"><thead><tr><th scope="col">Base</th><th scope="col">Tipo</th><th scope="col">Usada em</th></tr></thead><tbody><tr><th scope="row">Cobertura do prédio: porta de acesso, terraço e parapeito</th><td>Locação</td><td>3.1 e transmissão da 1.1</td></tr><tr><th scope="row">Capela com fileiras de assentos</th><td>Locação</td><td>2.1</td></tr><tr><th scope="row">Ofélia em luto, ficha fotográfica</th><td>Personagem</td><td>2.1 e 2.2</td></tr><tr><th scope="row">Henrique Filho em luto</th><td>Personagem</td><td>2.1</td></tr><tr><th scope="row">Looks do dia seguinte: Ofélia, Henrique Filho e Gertrudes</th><td>Personagem</td><td>3.1 a 5.3</td></tr><tr><th scope="row">Homem de terno que cumprimenta a família</th><td>Figuração</td><td>2.1</td></tr><tr><th scope="row">Óculos que transmitem</th><td>Objeto</td><td>1.1</td></tr><tr><th scope="row">Telas de celular: videochamada, mensagem e áudio do pai</th><td>Objeto</td><td>1.1, 5.1 e 5.3</td></tr><tr><th scope="row">Sapatilhas e sacola</th><td>Objeto</td><td>4.2 e 5.2</td></tr><tr><th scope="row">Chave do carro do presidente</th><td>Objeto</td><td>5.1 e 5.3</td></tr><tr><th scope="row">Controle que ficava na mesa do presidente</th><td>Objeto</td><td>4.1</td></tr></tbody></table></div></section>
+<section id="revisao"><h2>Revisão da equipe</h2><p>Marcas e comentários de todos, ao vivo. Clique em qualquer imagem, ou em Comentar ao lado de um texto, e assine com o seu nome. Quem tem este link lê e comenta.</p><p id="geral" class="linha-rev"><span>Sobre o documento inteiro:</span> </p><p id="quadro-vazio">Ninguém marcou nem comentou ainda.</p><div class="rolo-x" tabindex="0"><table class="tab" id="quadro-tab" hidden><thead><tr><th scope="col">Item</th><th scope="col">Approved</th><th scope="col">Not approved</th><th scope="col">Comentários</th></tr></thead><tbody id="quadro"></tbody></table></div></section>
 <section id="arquivos"><h2>Arquivos</h2><p>Os originais ficam intactos na pasta recebida. As imagens desta página são versões leves, em <code>midia/</code>; cada uma abre o original.</p><ul><li><a href="Novela%20AI%20-%20O%20Sonho%20de%20Ofe%CC%81lia-20261222T000816Z-1-001/Novela%20AI%20-%20O%20Sonho%20de%20Ofe%CC%81lia/00%20-%20Guia/Comece%20aqui.pdf" target="_blank" rel="noopener">Guia de produção</a></li><li><a href="Novela%20AI%20-%20O%20Sonho%20de%20Ofe%CC%81lia-20261222T000816Z-1-001/Novela%20AI%20-%20O%20Sonho%20de%20Ofe%CC%81lia/01%20-%20Roteiro/O-Sonho-de-Ofelia-01-05.pdf" target="_blank" rel="noopener">Roteiro, episódios 1 a 5</a></li><li><a href="Novela%20AI%20-%20O%20Sonho%20de%20Ofe%CC%81lia-20261222T000816Z-1-001/Novela%20AI%20-%20O%20Sonho%20de%20Ofe%CC%81lia/01%20-%20Roteiro/Edita%CC%81vel/O-Sonho-de-Ofelia-01-05.fdx" target="_blank" rel="noopener">Roteiro editável (Final Draft)</a></li><li><a href="Novela%20AI%20-%20O%20Sonho%20de%20Ofe%CC%81lia-20261222T000816Z-1-001/Novela%20AI%20-%20O%20Sonho%20de%20Ofe%CC%81lia/02%20-%20Decupagem%20EP01%20a%20EP03/Decupagem%20-%20Episo%CC%81dios%2001%20a%2003.pdf" target="_blank" rel="noopener">Decupagem completa, episódios 1 a 3</a></li><li><a href="Novela%20AI%20-%20O%20Sonho%20de%20Ofe%CC%81lia-20261222T000816Z-1-001/Novela%20AI%20-%20O%20Sonho%20de%20Ofe%CC%81lia/04%20-%20Locac%CC%A7o%CC%83es/LOC-001%20-%20Sala%20do%20conselho/Ofelia_Caderno_de_Locacoes_v01.pdf" target="_blank" rel="noopener">Caderno de locações da sala do conselho</a></li><li><a href="Novela%20AI%20-%20O%20Sonho%20de%20Ofe%CC%81lia-20261222T000816Z-1-001/Novela%20AI%20-%20O%20Sonho%20de%20Ofe%CC%81lia/05%20-%20Storyboard/00%20-%20I%CC%81ndice%20visual.pdf" target="_blank" rel="noopener">Índice visual do storyboard</a></li></ul></section>
 <section id="gate"><h2>Gate</h2><p>Este documento organiza o material. <strong>Não autoriza</strong> gerar imagem, gerar vídeo, publicar nem enviar ao cliente. Cada passo espera ordem do Mestre.</p></section>
 </main>
-<div class="doca" role="region" aria-label="Revisão"><span id="conta">Nenhuma imagem marcada</span><button type="button" id="exportar" disabled>Exportar revisão</button></div>
-<dialog id="visor" aria-labelledby="visor-b"><div class="visor-barra"><button type="button" id="voltar"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3 2 10l7 7M2 10h16"/></svg> Voltar ao documento</button><span id="visor-b"></span></div><div class="visor-img" id="visor-c"><img id="visor-i" alt=""></div><div class="visor-lado"><h2 id="visor-t"></h2><p id="visor-n"></p><div class="visor-bt"><button type="button" id="ant">Anterior</button><button type="button" id="prox">Próxima</button></div><fieldset><legend>Revisão, salva neste navegador</legend><label><input type="radio" name="rev" value="approved"> approved</label><label><input type="radio" name="rev" value="not approved"> not approved</label><label><input type="radio" name="rev" value=""> sem marca</label></fieldset><label for="nota">Comentário</label><textarea id="nota" rows="5"></textarea><button type="button" id="orig">Ver o original em alta</button></div></dialog>
+<div class="doca" role="region" aria-label="Revisão"><span id="ao-vivo">○ Conectando</span><span id="conta"></span><button type="button" id="antigas" hidden></button><a href="#revisao">Ver a revisão</a></div>
+<dialog id="visor" aria-labelledby="visor-b"><div class="visor-barra"><button type="button" id="voltar"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3 2 10l7 7M2 10h16"/></svg> Voltar ao documento</button><span id="visor-b"></span></div><div class="visor-img" id="visor-c"><img id="visor-i" alt=""></div><div class="visor-lado"><h2 id="visor-t"></h2><p id="visor-n"></p><div class="visor-bt"><button type="button" id="ant">Anterior</button><button type="button" id="prox">Próxima</button></div><button type="button" id="orig">Ver o original em alta</button><label for="pessoa">Seu nome</label><input type="text" id="pessoa" maxlength="60" autocomplete="name"><fieldset><legend>Sua marca</legend><label><input type="radio" name="rev" value="approved"> approved</label><label><input type="radio" name="rev" value="not approved"> not approved</label><label><input type="radio" name="rev" value=""> sem marca</label></fieldset><ul id="quem" aria-label="Marcas da equipe"></ul><ul id="falas" aria-label="Comentários"></ul><label for="nota">Comentário</label><textarea id="nota" rows="4" maxlength="2000"></textarea><button type="button" id="publicar">Publicar comentário</button><p id="aviso" role="status"></p></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-<script>
-(function () {
-  var CHAVE = "ofelia-revisao-v1", rev = {};
-  try { rev = JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { rev = {}; }
-  var $ = function (id) { return document.getElementById(id); };
-  var visor = $("visor"), lista = [], pos = 0;
-  var cartoes = Array.from(document.querySelectorAll("figure[data-rev]"));
-
-  function pintar() {
-    cartoes.forEach(function (f) {
-      var r = rev[f.dataset.rev] || {};
-      f.classList.toggle("sim", r.marca === "approved");
-      f.classList.toggle("nao", r.marca === "not approved");
-      f.querySelector(".marca").textContent = [r.marca, r.nota ? "com comentário" : ""].filter(Boolean).join(" · ");
-    });
-    var v = Object.values(rev), n = function (m) { return v.filter(function (r) { return r.marca === m; }).length; };
-    var c = v.filter(function (r) { return r.nota; }).length;
-    $("conta").textContent = v.length ? n("approved") + " approved · " + n("not approved") + " not approved · " + c + (c === 1 ? " comentário" : " comentários") : "Nenhuma imagem marcada";
-    $("exportar").disabled = !v.length;
-  }
-  function gravar(id, campo, valor) {
-    var r = rev[id] || {};
-    r[campo] = valor;
-    if (r.marca || r.nota) rev[id] = r; else delete rev[id];
-    try { localStorage.setItem(CHAVE, JSON.stringify(rev)); } catch (e) { $("conta").textContent = "Este navegador não deixou salvar a revisão"; return; }
-    pintar();
-  }
-  function mostrar(i) {
-    pos = (i + lista.length) % lista.length;
-    var b = lista[pos], img = b.querySelector("img"), r = rev[b.parentNode.dataset.rev] || {};
-    $("visor-i").src = img.getAttribute("src");
-    $("visor-i").alt = img.alt;
-    $("visor-t").textContent = $("visor-b").textContent = img.alt;
-    $("visor-n").textContent = (pos + 1) + " de " + lista.length;
-    $("orig").disabled = false;
-    $("orig").textContent = "Ver o original em alta";
-    $("ant").disabled = $("prox").disabled = lista.length < 2;
-    document.querySelectorAll('input[name="rev"]').forEach(function (x) { x.checked = x.value === (r.marca || ""); });
-    $("nota").value = r.nota || "";
-  }
-  var atual = function () { return lista[pos].parentNode.dataset.rev; };
-  // abrir o visor cria um passo no histórico: o voltar do navegador fecha o visor e continua no documento
-  var origem = null;
-  function abrir(de) {
-    origem = de;
-    visor.showModal();
-    document.body.style.overflow = "hidden";
-    history.pushState({ visor: true }, "");
-  }
-  if (history.state && history.state.visor) history.replaceState(null, "");
-  document.addEventListener("click", function (ev) {
-    var b = ev.target.closest(".abrir"), a = ev.target.closest('main a[href$=".pdf"]');
-    if (b) {
-      lista = Array.from(document.querySelectorAll('.abrir[data-g="' + b.dataset.g + '"]'));
-      visor.classList.remove("doc");
-      mostrar(lista.indexOf(b));
-      abrir(b);
-    } else if (a && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey) {
-      ev.preventDefault();
-      var f = document.createElement("iframe");
-      f.src = a.getAttribute("href");
-      f.title = $("visor-b").textContent = a.textContent;
-      $("visor-c").append(f);
-      visor.classList.add("doc");
-      abrir(a);
-    }
-  });
-  visor.addEventListener("close", function () {
-    document.body.style.overflow = "";
-    var f = visor.querySelector("iframe");
-    if (f) f.remove();
-    if (history.state && history.state.visor) history.back();
-    if (origem) origem.focus({ preventScroll: true });
-  });
-  window.addEventListener("popstate", function () { if (visor.open) visor.close(); });
-  $("voltar").addEventListener("click", function () { visor.close(); });
-  $("orig").addEventListener("click", function () {
-    $("visor-i").src = lista[pos].dataset.orig;
-    this.disabled = true;
-    this.textContent = "Original em alta";
-  });
-  $("ant").addEventListener("click", function () { mostrar(pos - 1); });
-  $("prox").addEventListener("click", function () { mostrar(pos + 1); });
-  visor.addEventListener("keydown", function (ev) {
-    if (visor.classList.contains("doc") || ev.target.matches("textarea, input") || lista.length < 2) return;
-    if (ev.key === "ArrowLeft") mostrar(pos - 1);
-    if (ev.key === "ArrowRight") mostrar(pos + 1);
-  });
-  document.querySelectorAll('input[name="rev"]').forEach(function (x) {
-    x.addEventListener("change", function () { gravar(atual(), "marca", x.value); });
-  });
-  $("nota").addEventListener("input", function () { gravar(atual(), "nota", this.value.trim()); });
-  $("exportar").addEventListener("click", function () {
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(rev, null, 2)], { type: "application/json" }));
-    a.download = "revisao-ofelia.json";
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-  });
-  // o link do menu fecha o painel antes de rolar a página
-  document.querySelectorAll(".mega a").forEach(function (a) {
-    a.addEventListener("click", function () {
-      var b = a.closest(".dropdown").querySelector(".dropdown-toggle");
-      if (window.bootstrap) bootstrap.Dropdown.getOrCreateInstance(b).hide();
-      var m = $("navPrincipal");
-      if (window.bootstrap && m.classList.contains("show")) bootstrap.Collapse.getOrCreateInstance(m).hide();
-    });
-  });
-  pintar();
-})();
-</script>
+<script src="revisao/painel.js?v=1"></script>
 </body>
 </html>

@@ -7,3 +7,5 @@ Desktop.ini
 .env.*
 .claude/settings.local.json
 ~$*
+.wrangler/
+node_modules/
