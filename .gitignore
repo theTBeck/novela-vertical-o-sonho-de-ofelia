@@ -1,0 +1,9 @@
+# cópia da pasta recebida; passa do limite de 100 MB do GitHub
+*.zip
+Thumbs.db
+Desktop.ini
+.DS_Store
+.env
+.env.*
+.claude/settings.local.json
+~$*
