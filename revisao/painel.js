@@ -243,6 +243,40 @@
     });
   });
 
+  // menu Cartões: abre o cartão grande; Anterior e Próxima passam por todos os cartões do menu
+  document.querySelectorAll(".mega a[data-cartao]").forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      ev.preventDefault();
+      lista = Array.from(document.querySelectorAll(".cartoes li a[data-cartao]"), function (x) {
+        return document.querySelector('figure[data-rev="' + x.dataset.cartao + '"] .abrir');
+      });
+      mostrar(lista.indexOf(document.querySelector('figure[data-rev="' + a.dataset.cartao + '"] .abrir')));
+      abrir(a.closest(".dropdown").querySelector(".dropdown-toggle"), "");
+    });
+  });
+  // com mouse em tela larga, o menu abre ao passar por cima; no toque e no teclado continua no clique
+  var largo = window.matchMedia("(min-width: 992px) and (hover: hover)");
+  document.querySelectorAll("#navPrincipal .dropdown").forEach(function (li) {
+    var bt = li.querySelector(".dropdown-toggle"), sair = 0;
+    function menu() { return bootstrap.Dropdown.getOrCreateInstance(bt); }
+    li.addEventListener("pointerenter", function (ev) {
+      clearTimeout(sair);
+      if (!window.bootstrap || ev.pointerType !== "mouse" || !largo.matches || bt.classList.contains("show")) return;
+      document.querySelectorAll("#navPrincipal .dropdown-toggle.show").forEach(function (o) { bootstrap.Dropdown.getOrCreateInstance(o).hide(); });
+      menu().show();
+      bt.blur();
+    });
+    li.addEventListener("pointerleave", function (ev) {
+      if (!window.bootstrap || ev.pointerType !== "mouse" || !largo.matches) return;
+      sair = setTimeout(function () { menu().hide(); }, 250);
+    });
+    // já aberto pelo mouse, o clique não fecha
+    bt.addEventListener("click", function (ev) {
+      if (ev.pointerType === "mouse" && largo.matches && bt.classList.contains("show")) ev.stopPropagation();
+    }, true);
+  });
+
   // marcas da versão 1.1, que ficavam só no navegador
   var antigas = {};
   try { antigas = JSON.parse(guarda.ler("ofelia-revisao-v1")) || {}; } catch (e) { antigas = {}; }
