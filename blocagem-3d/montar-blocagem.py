@@ -6,6 +6,7 @@ import bpy, bmesh, sys, os, math, base64
 from mathutils import Matrix, Vector
 AQUI = os.path.dirname(os.path.abspath(__file__))
 args = sys.argv[sys.argv.index("--") + 1:]
+DIRECAO = os.environ.get("DIRECAO") == "1"  # monta o arquivo de direção: atores que andam, sentam e levantam
 LOC, CONF = args[0], (args[1] if len(args) > 1 else None)
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 for c in list(bpy.data.collections): bpy.data.collections.remove(c)
@@ -88,6 +89,32 @@ def boneco(cor, sentado, alt):
     p.tubo((0, -.1, t+.79*k), (0, -.17, t+.77*k), .03, "pele", 0.005)          # nariz: para onde olha
     topo = t + .92*k
     return p, topo
+MOVIMENTOS = ("Idle_Loop", "Idle_Talking_Loop", "Walk_Loop", "Jog_Fwd_Loop", "Sitting_Idle_Loop", "Sitting_Talking_Loop", "Sitting_Exit")
+MANEQUIM = {}
+def manequim():
+    """Manequim e movimentos da Universal Animation Library (Quaternius, CC0)."""
+    if not MANEQUIM:
+        antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=os.path.join(AQUI, "direcao", "manequim", "UAL1_Standard.glb"))
+        novos = set(bpy.data.objects) - antes; MANEQUIM["pele"] = bpy.data.objects["Mannequin"]; MANEQUIM["ossos"] = next(o for o in novos if o.type == "ARMATURE")
+        MANEQUIM["lixo"] = novos; pele = MANEQUIM["pele"]; grupos_v = [g.name for g in pele.vertex_groups]; pele.modifiers.clear()
+        pele.modifiers.new("Leve", "DECIMATE").ratio = .2; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+        pele.data = bpy.data.meshes.new_from_object(pele.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg); pele.modifiers.clear(); print("manequim", len(pele.data.polygons), "faces")
+        assert [g.name for g in pele.vertex_groups] == grupos_v; MANEQUIM["ossos"].animation_data_clear()
+        for a in list(bpy.data.actions):
+            if a.name in MOVIMENTOS: a.use_fake_user = True
+            else: bpy.data.actions.remove(a)
+    return MANEQUIM
+def vestir(o, quem, h):
+    """Troca o boneco de blocos pelo manequim: a malha é o ator; o esqueleto vai junto, por dentro."""
+    m = manequim(); velha = o.data; o.data = m["pele"].data; bpy.data.meshes.remove(velha); k = h / 1.83; o.scale = (k, k, k)
+    for g in m["pele"].vertex_groups: o.vertex_groups.get(g.name) or o.vertex_groups.new(name=g.name)
+    for s, c in zip(o.material_slots, (quem, "couro")): s.link = "OBJECT"; s.material = mat(c)
+    e = m["ossos"].copy(); e.name = "OSSOS " + o.name; o.users_collection[0].objects.link(e); e.parent = o; e.matrix_parent_inverse.identity(); e.location = (0, 0, 0)
+    if quem in ("ofelia", "gertrudes", "rose"): e.scale = (.9, .94, 1)
+    e.show_in_front = False; e.display_type = "WIRE"
+    o.modifiers.new("Esqueleto", "ARMATURE").object = e; e.animation_data_clear()
+    for b in e.pose.bones: b.rotation_mode = "QUATERNION"
+    o["ossos"] = e.name; return 1.83 * k
 ELENCO = dict(ofelia=("Ofélia", 1.70), hfilho=("Henrique Filho", 1.83), hpai=("Henrique Pai", 1.80), gertrudes=("Gertrudes", 1.68),
   claudio=("Cláudio", 1.80), apolonio=("Apolônio", 1.74), rose=("Marie Rose", 1.68), figurante=("", 1.72))
 def grupo(chave, titulo):
@@ -96,11 +123,15 @@ def grupo(chave, titulo):
 def ator(g, quem, pos, olha, sentado=False, nome=None):
     c, r = g; n, h = ELENCO[quem]; n = nome if nome is not None else n
     p, topo = boneco(quem, sentado, h); topo += .6 if n == "Homem de terno" else 0; o = p.por(f"{r['grupo']} {n or 'Figurante'}", c, (*pos, 0), rumo(pos, olha), r)
+    if DIRECAO:
+        topo = vestir(o, quem, h)
+        o["figura"] = 1; o["topo"] = topo; o["sentado0"] = int(sentado); o["giro0"] = o.rotation_euler[2]
     if n:
         o["ator"] = n; o["topo"] = topo; o["cor"] = "#" + CORES[quem]
         t = bpy.data.curves.new("nome", "FONT"); t.body = n; t.size = .2; t.align_x = "CENTER"
         e = bpy.data.objects.new("NOME " + o.name, t); c.objects.link(e); e.location = (*pos, topo + .12); e.rotation_euler = (math.radians(90), 0, 0); t.materials.append(mat("tela"))
         e.constraints.new("COPY_ROTATION").target = CAMS[0]
+        if DIRECAO: e.parent = o; e.location = (0, 0, (topo + .08) / o.scale[2]); e.scale = [1 / o.scale[2]] * 3
     return o
 def seta(g, pts, cor):
     p = Peca(); z = .03
@@ -296,6 +327,11 @@ def visivel(c, v):
     bpy.context.view_layer.layer_collection.children[c.name].hide_viewport = not v
 for i, c in enumerate(grupos): visivel(c, i == 0)
 base = os.path.join(AQUI, f"loc-{LOC}")
+if DIRECAO:
+    alvo = os.path.join(AQUI, "direcao", f"loc-{LOC}-direcao.blend")
+    if os.path.exists(alvo): sys.exit("Já existe, e pode ter trabalho do Mestre: " + alvo)
+    for x in MANEQUIM["lixo"]: bpy.data.objects.remove(x)
+    bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=alvo, compress=True); print("PRONTO", LOC, "direção"); sys.exit(0)
 if CONF:
     for k in CAMS:
         cena.camera = k; cena.render.filepath = os.path.join(CONF, f"r{LOC}{k['vista']}.png"); cena.render.resolution_percentage = 56; bpy.ops.render.render(write_still=True)
