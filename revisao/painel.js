@@ -168,6 +168,29 @@
 
   // visor
   function trocar(id, nome) { idAtual = id; nomeAtual = nome; $("nota").value = ""; aviso(""); $("visor-t").textContent = $("visor-b").textContent = nome; ficha(); }
+  // vídeo aprovado ao lado do fotograma, e o trecho do roteiro tirado do próprio documento
+  function filme(b) {
+    var v = $("visor-v"), url = b ? b.dataset.video : "";
+    v.pause();
+    v.hidden = !url;
+    $("visor-c").classList.toggle("com-video", !!url);
+    if (url) {
+      v.poster = b.querySelector("img").getAttribute("src");
+      v.setAttribute("aria-label", "Vídeo: " + b.querySelector("img").alt);
+      v.src = url;
+    } else if (v.hasAttribute("src")) {
+      v.removeAttribute("src");
+      v.removeAttribute("poster");
+      v.load();
+    }
+  }
+  function roteiro(b) {
+    var plano = b.parentNode.dataset.plano, cena = b.closest(".cena");
+    var falas = plano && cena ? Array.from(cena.querySelectorAll('.rolo [data-planos~="' + plano + '"]')) : [];
+    $("visor-roteiro").hidden = !falas.length;
+    $("visor-r").replaceChildren.apply($("visor-r"), falas.map(function (p) { return p.cloneNode(true); }));
+    $("visor-r").scrollTop = 0;
+  }
   function mostrar(i) {
     pos = (i + lista.length) % lista.length;
     var b = lista[pos], img = b.querySelector("img");
@@ -177,6 +200,8 @@
     $("orig").disabled = false;
     $("orig").textContent = "Ver o original em alta";
     $("ant").disabled = $("prox").disabled = lista.length < 2;
+    filme(b);
+    roteiro(b);
     trocar(b.parentNode.dataset.rev, img.alt);
   }
   // abrir o visor cria um passo no histórico: o voltar do navegador fecha o visor e continua no documento
@@ -215,6 +240,7 @@
   });
   visor.addEventListener("close", function () {
     document.body.style.overflow = "";
+    filme(null);
     var f = visor.querySelector("iframe");
     if (f) f.remove();
     if (history.state && history.state.visor) history.back();
@@ -230,7 +256,7 @@
   $("ant").addEventListener("click", function () { mostrar(pos - 1); });
   $("prox").addEventListener("click", function () { mostrar(pos + 1); });
   visor.addEventListener("keydown", function (ev) {
-    if (visor.className || ev.target.matches("textarea, input") || lista.length < 2) return;
+    if (visor.className || ev.target.matches("textarea, input, video") || lista.length < 2) return;
     if (ev.key === "ArrowLeft") mostrar(pos - 1);
     if (ev.key === "ArrowRight") mostrar(pos + 1);
   });
